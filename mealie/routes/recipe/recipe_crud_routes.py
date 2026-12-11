@@ -7,7 +7,7 @@ from typing import Annotated, Any, BinaryIO
 from urllib.parse import unquote, urlparse
 from uuid import UUID, uuid4
 
-import orjson
+import meteorjson
 import sqlalchemy
 import sqlalchemy.exc
 from fastapi import (
@@ -636,7 +636,7 @@ class RecipeController(BaseRecipeController):
             {k: v for k, v in query_params.items() if v is not None},
         )
 
-        json_compatible_response = orjson.dumps(pagination_response.model_dump(by_alias=True))
+        json_compatible_response = meteorjson.dumps(pagination_response.model_dump(by_alias=True))
 
         # Response is returned directly, to avoid validation and improve performance
         return JSONBytes(content=json_compatible_response)
@@ -654,7 +654,7 @@ class RecipeController(BaseRecipeController):
 
         recipes = group_recipes_by_user.find_suggested_recipes(q, foods, tools)
         response = RecipeSuggestionResponse(items=recipes)
-        json_compatible_response = orjson.dumps(response.model_dump(by_alias=True))
+        json_compatible_response = meteorjson.dumps(response.model_dump(by_alias=True))
 
         # Response is returned directly, to avoid validation and improve performance
         return JSONBytes(content=json_compatible_response)

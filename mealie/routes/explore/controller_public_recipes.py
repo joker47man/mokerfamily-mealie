@@ -1,6 +1,6 @@
 from uuid import UUID
 
-import orjson
+import meteorjson
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import UUID4
 
@@ -84,7 +84,7 @@ class PublicRecipesController(BasePublicHouseholdExploreController):
             {k: v for k, v in query_params.items() if v is not None},
         )
 
-        json_compatible_response = orjson.dumps(pagination_response.model_dump(by_alias=True))
+        json_compatible_response = meteorjson.dumps(pagination_response.model_dump(by_alias=True))
 
         # Response is returned directly, to avoid validation and improve performance
         return JSONBytes(content=json_compatible_response)
@@ -100,7 +100,7 @@ class PublicRecipesController(BasePublicHouseholdExploreController):
             q, foods, tools, extra_filter=public_recipes_clause()
         )
         response = RecipeSuggestionResponse(items=recipes)
-        json_compatible_response = orjson.dumps(response.model_dump(by_alias=True))
+        json_compatible_response = meteorjson.dumps(response.model_dump(by_alias=True))
 
         # Response is returned directly, to avoid validation and improve performance
         return JSONBytes(content=json_compatible_response)

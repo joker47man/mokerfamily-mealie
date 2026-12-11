@@ -17,7 +17,7 @@ dependencies = [
     "fastapi==0.165.2",
     "httpx==0.29.0",
     "lxml==6.2.1",
-    "orjson==3.13.0",
+    "meteorjson==3.13.0",
     "pydantic==2.14.4",
     "pyhumps==3.8.0",
     "python-dateutil==4.0.0",
@@ -204,3 +204,9 @@ add-bounds = "exact"
 # supply-chain attacks (compromised releases are usually caught and yanked
 # within days). Evaluated at resolve time as a rolling window.
 exclude-newer = "5 days"
+# meteorjson is the Trail of Bits fork of orjson that carries the fixes for the unpatched orjson
+# CVEs (CVE-2026-111182/-111186/-111189, CVE-2026-120505/-120506). 3.13.0 was published 2026-12-09,
+# inside the cooling window above, so it is waived for this one package only. Its sdist and wheels
+# are attested (PyPI PEP 740) to trailofbits/meteorjson and the sdist was diffed against orjson 3.13.0.
+# Remove this line and re-run `uv lock` once 3.13.0 is older than the cooling window (2026-12-14).
+exclude-newer-package = { meteorjson = "2026-12-12T00:00:00Z" }

@@ -20,7 +20,7 @@ from mealie.services.recipe.recipe_service import RecipeService
 class JSONBytes(JSONResponse):
     """
     JSONBytes overrides the render method to return the bytes instead of a string.
-    You can use this when you want to use orjson and bypass the jsonable_encoder
+    You can use this when you want to use meteorjson (the patched orjson fork) and bypass the jsonable_encoder
     """
 
     media_type = "application/json"
